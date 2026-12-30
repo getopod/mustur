@@ -9,11 +9,11 @@
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <main id="home">
+    <main>
       <h1>Mustur</h1>
       <div class="row">
         <a class="button" href="/Mustur.zip" download>Download</a>
-        <a class="button" href="#chat">Add Guild</a>
+        <a class="button" href="/setup.html">Add Guild</a>
       </div>
       <ol>
         <li>Extract the zip.</li>
@@ -24,77 +24,5 @@
       </ol>
       <p><a href="https://github.com/getopod/mustur">Source code</a></p>
     </main>
-
-    <main id="chat" hidden>
-      <p>Step 1 of 5</p>
-      <h2>Link guild chat</h2>
-      <p>If your guild chat already shows up in Discord, you're done here.</p>
-      <ol>
-        <li>In game, press <b>J</b>, click the <b>Roster</b> tab, click <b>Guild Settings</b>.</li>
-        <li>Click the <b>Guild Control</b> drop down menu, &amp; choose <b>Discord Settings</b>. Pick your server &amp; channel, click <b>Link</b>, &amp; leave the separate Discord chat option off.</li>
-      </ol>
-      <div class="row"><a class="button" href="#copy">Next</a></div>
-    </main>
-
-    <main id="copy" hidden>
-      <p>Step 2 of 5</p>
-      <h2>Make your guild's copy</h2>
-      <label>Guild name<input id="guild" autocomplete="off" maxlength="40" /></label>
-      <ol>
-        <li>Click the Github button below &amp; sign in with a Github account.</li>
-        <li>Click <b>Create</b>, then in the <b>Add Products</b> section next to <b>Blob Store</b>, click <b>Add</b>, then click <b>Create Blob Store</b>. It may ask you to verify your identity.</li>
-        <li>Come back to this page.</li>
-      </ol>
-      <div class="row"><a class="button" id="make" target="_blank" rel="noopener">Github</a><a class="button" id="open" hidden>Next</a></div>
-      <p id="wait" role="status"></p>
-    </main>
-
-    <script type="module">
-      const $ = (id) => document.getElementById(id);
-      const REPO = 'https://github.com/getopod/mustur/tree/main/copy';
-      let started = false;
-
-      const slug = () => $('guild').value.normalize('NFKD').toLowerCase().replace(/['’\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      const address = () => `mustur-${slug()}.vercel.app`;
-
-      function fill() {
-        const name = `mustur-${slug()}`;
-        const query = new URLSearchParams({ 'repository-url': REPO, 'project-name': name, 'repository-name': name, stores: JSON.stringify([{ type: 'blob', access: 'private' }]) });
-        if (slug()) $('make').href = `https://vercel.com/new/clone?${query}`;
-        else $('make').removeAttribute('href');
-        $('make').ariaDisabled = String(!slug());
-      }
-      async function look() {
-        if (document.hidden || $('copy').hidden || !slug() || !$('open').hidden) return;
-        const site = `https://${address()}`;
-        const found = await fetch(`${site}/api`).then((r) => r.json()).catch(() => ({}));
-        if (site !== `https://${address()}`) return;
-        $('open').href = site;
-        $('open').hidden = !started || !found.mustur || found.ready;
-        if (found.ready) $('wait').textContent = 'That name is taken. Try another.';
-        else if (!$('open').hidden) $('wait').textContent = 'Ready';
-        else $('wait').textContent = started ? 'Waiting' : '';
-      }
-      $('guild').oninput = () => {
-        started = false;
-        $('open').hidden = true;
-        $('wait').textContent = '';
-        fill();
-      };
-      $('make').onclick = () => {
-        started = true;
-        look();
-      };
-      setInterval(look, 5000);
-
-      const show = () => {
-        const page = ['chat', 'copy'].find((id) => location.hash === `#${id}`) || 'home';
-        for (const id of ['home', 'chat', 'copy']) $(id).hidden = id !== page;
-        scrollTo(0, 0);
-      };
-      onhashchange = show;
-      fill();
-      show();
-    </script>
   </body>
 </html>

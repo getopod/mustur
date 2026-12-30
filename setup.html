@@ -9,80 +9,133 @@
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <main id="bot" hidden>
-      <p>Step 3 of 5</p>
-      <h2>Make your bot</h2>
-      <ol>
-        <li>Open <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord's developer page</a> &amp; sign in.</li>
-        <li>Click <b>New Application</b>, name it Mustur, &amp; click <b>Create</b>.</li>
-        <li>Click <b>Bot</b> on the left, click <b>Reset Token</b>, then click <b>Copy</b>.</li>
-      </ol>
-      <form id="enter">
-        <label>Paste the token<input id="token" type="password" autocomplete="off" required /></label>
-        <button class="button">Next</button>
-      </form>
-    </main>
+    <main class="steps">
+      <section hidden>
+        <h2>Step 1: Link guild chat</h2>
+        <p>If your guild chat already shows up in Discord, you're done here.</p>
+        <ol>
+          <li>In game, press <b>J</b>, click the <b>Roster</b> tab, click <b>Guild Settings</b>.</li>
+          <li>Click the <b>Guild Control</b> drop down menu, &amp; choose <b>Discord Settings</b>.</li>
+          <li>Pick your server &amp; channel, click <b>Link</b>, &amp; leave the separate Discord chat option off.</li>
+        </ol>
+        <div class="row"><button class="button" id="linked">Next</button></div>
+      </section>
 
-    <main id="server" hidden>
-      <p>Step 4 of 5</p>
-      <h2>Add your bot</h2>
-      <ol>
-        <li>Click the Discord button below, pick your server, &amp; click <b>Authorize</b>.</li>
-        <li>Come back to this page.</li>
-      </ol>
-      <div class="row"><a class="button" id="invite" target="_blank" rel="noopener">Discord</a><button class="button" id="on" hidden>Next</button></div>
-      <label id="servers" hidden>Server<select></select></label>
-      <p id="place" role="status"></p>
-      <label id="chats" hidden>Guild chat channel<select></select></label>
-      <p id="linked" role="status"></p>
-    </main>
+      <section hidden>
+        <h2>Step 2: Make your guild's copy</h2>
+        <label>Guild name<input id="guild" autocomplete="off" maxlength="40" /></label>
+        <ol>
+          <li>Click the Github button below &amp; sign in with a Github account.</li>
+          <li>Click <b>Create</b>, then in the <b>Add Products</b> section next to <b>Blob Store</b>, click <b>Add</b>, then click <b>Create Blob Store</b>. It may ask you to verify your identity.</li>
+          <li>Come back to this page.</li>
+        </ol>
+        <div class="row"><a class="button" id="make" target="_blank" rel="noopener">Github</a></div>
+        <p id="copy" role="status"></p>
+      </section>
 
-    <main id="helper" hidden>
-      <p>Step 5 of 5</p>
-      <h2>Connect Raid-Helper</h2>
-      <ol>
-        <li>In your Discord server, type <b>/apikey</b> &amp; pick Raid-Helper's command.</li>
-        <li>Choose <b>show</b>, &amp; copy the key.</li>
-      </ol>
-      <form id="connect">
-        <label>Paste the key<input id="key" type="password" autocomplete="off" required /></label>
-        <div class="row"><button class="button">Next</button><button class="button" type="button" id="skip">Skip</button></div>
-      </form>
-    </main>
+      <section hidden>
+        <h2>Step 3: Make your bot</h2>
+        <ol>
+          <li>Open <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord's developer page</a> &amp; sign in.</li>
+          <li>Click <b>New Application</b>, name it Mustur, &amp; click <b>Create</b>.</li>
+          <li>Click <b>Bot</b> on the left, click <b>Reset Token</b>, then click <b>Copy</b>.</li>
+        </ol>
+        <form id="enter">
+          <label>Paste the token<input id="token" type="password" autocomplete="off" required /></label>
+          <div class="row"><button class="button">Next</button></div>
+        </form>
+      </section>
 
-    <main id="done" hidden>
-      <h2>Your guild is ready</h2>
-      <p id="chat"></p>
-      <p id="raids"></p>
-      <p>Send this to your guild:</p>
-      <p class="note" id="note"></p>
-      <div class="row"><button class="button" id="copy">Copy</button><button class="button" id="again">Raid-Helper</button><a class="button" id="update" href="https://vercel.com/d?to=%2F%5Bteam%5D%2F%5Bproject%5D%2Fdeployments" target="_blank" rel="noopener" hidden>Update</a></div>
-      <p id="how" hidden>To update, click Update, pick this project, open the menu next to the top deployment, &amp; click <b>Redeploy</b>.</p>
+      <section hidden>
+        <h2>Step 4: Add your bot</h2>
+        <ol>
+          <li>Click the Discord button below, pick your server, &amp; click <b>Authorize</b>.</li>
+          <li>Come back to this page.</li>
+        </ol>
+        <div class="row"><a class="button" id="invite" target="_blank" rel="noopener">Discord</a><button class="button" id="added" hidden>Next</button></div>
+        <label id="servers" hidden>Server<select></select></label>
+        <p id="server" role="status"></p>
+        <label id="chats" hidden>Guild chat channel<select></select></label>
+        <p id="chat" role="status"></p>
+      </section>
+
+      <section hidden>
+        <h2>Step 5: Connect Raid-Helper</h2>
+        <ol>
+          <li>In your Discord server, type <b>/apikey</b> &amp; pick Raid-Helper's command.</li>
+          <li>Choose <b>show</b>, &amp; copy the key.</li>
+        </ol>
+        <form id="connect">
+          <label>Paste the key<input id="key" type="password" autocomplete="off" required /></label>
+          <div class="row"><button class="button">Connect</button><button class="button" type="button" id="skip">Skip</button></div>
+        </form>
+        <p id="raids" role="status"></p>
+      </section>
+
+      <section hidden>
+        <h2>Your guild is ready</h2>
+        <p>Send your guild members to <a href="https://mustur.vercel.app">mustur.vercel.app</a></p>
+        <p>Give them this link for phone alerts: <a id="alerts" target="_blank" rel="noopener"></a></p>
+        <div class="row" id="update" hidden>
+          <a class="button" href="https://vercel.com/d?to=%2F%5Bteam%5D%2F%5Bproject%5D%2Fdeployments" target="_blank" rel="noopener">Update</a>
+          <p>Pick this project, open the menu next to the top deployment, &amp; click <b>Redeploy</b>.</p>
+        </div>
+      </section>
     </main>
 
     <p id="error" role="alert"></p>
 
     <script type="module">
       const $ = (id) => document.getElementById(id);
-      const PAGES = ['bot', 'server', 'helper', 'done'];
       const HOME = 'https://mustur.vercel.app';
+      const REPO = 'https://github.com/getopod/mustur/tree/main/copy';
+      const steps = [...document.querySelectorAll('section')];
+      let step = 0;
+      let started = false;
       let token = '';
       let state = {};
-      let page = '';
       let picked = {};
       let busy = false;
+      let tries = 0;
+
+      const tell = (id, text) => ($(id).textContent = text);
+      function show(next) {
+        step = next;
+        steps.forEach((section, i) => {
+          section.hidden = i >= step;
+          const row = section.querySelector('.row');
+          if (i < 4) row.hidden = i < step - 1;
+        });
+        $('skip').hidden = step > 5;
+        steps[step - 1].append($('error'));
+        if (step > 1) steps[step - 1].scrollIntoView({ behavior: 'smooth' });
+      }
+
+      const slug = () => $('guild').value.normalize('NFKD').toLowerCase().replace(/['’\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const address = () => `https://mustur-${slug()}.vercel.app`;
+      function fill() {
+        const name = `mustur-${slug()}`;
+        const query = new URLSearchParams({ 'repository-url': REPO, 'project-name': name, 'repository-name': name, stores: JSON.stringify([{ type: 'blob', access: 'private' }]) });
+        if (slug()) $('make').href = `https://vercel.com/new/clone?${query}`;
+        else $('make').removeAttribute('href');
+        $('make').ariaDisabled = String(!slug());
+        started = false;
+        tell('copy', '');
+      }
+      async function look() {
+        if (step !== 2 || document.hidden || !slug()) return;
+        const site = address();
+        const found = await fetch(`${site}/api`).then((r) => r.json()).catch(() => ({}));
+        if (site !== address()) return;
+        if (found.ready) tell('copy', 'That name is taken. Try another.');
+        else if (started && found.mustur) location.replace(site);
+        else tell('copy', started ? 'Waiting' : '');
+      }
 
       const keep = {
         get: () => { try { return localStorage.getItem('mustur') || ''; } catch { return ''; } },
         set: (value) => { try { localStorage.setItem('mustur', value); } catch {} },
       };
-      const tell = (id, text) => ($(id).textContent = text);
-      function show(next) {
-        page = next;
-        for (const id of PAGES) $(id).hidden = id !== page;
-        $(page).append($('error'));
-        scrollTo(0, 0);
-      }
       function choose(id, list) {
         $(id).hidden = !list?.length;
         if (!list?.length) return;
@@ -94,7 +147,7 @@
         busy = true;
         const reply = await fetch('/api', { method: 'POST', body: JSON.stringify({ token, ...picked, ...more }) }).then((r) => r.json()).catch(() => ({ error: 'No connection. Try again.' }));
         busy = false;
-        $('error').textContent = reply.error || '';
+        tell('error', reply.error || '');
         if (reply.error) return false;
         state = reply;
         draw();
@@ -104,37 +157,39 @@
         $('invite').href = state.invite;
         if (!$('servers').contains(document.activeElement)) choose('servers', state.servers);
         if (!$('chats').contains(document.activeElement)) choose('chats', state.chats);
-        if (state.server) tell('place', `Server: ${state.server}`);
-        else if (state.missing) tell('place', `Mustur is missing permissions in ${state.missing}. Add it again.`);
-        else tell('place', state.servers?.length ? '' : 'Waiting');
-        if (state.chat) tell('linked', `Guild chat: #${state.chat}`);
-        else tell('linked', state.server && !state.chats ? "Your guild chat isn't linked to this server yet." : '');
-        $('on').hidden = !state.chat;
-        tell('chat', `Guild chat: #${state.chat}`);
-        tell('raids', state.helper ? `Raid-Helper: #${state.helper}` : 'Raid-Helper: not connected');
-        tell('note', `1. Download Mustur from ${HOME}\n2. Extract the zip.\n3. Move the Mustur folder to your addon folder.\n4. In game go to Options > Social to enable Discord.\n5. Press J, then click the new Raids tab.\n6. Send that code in #${state.chat} to finish setup.\n\nPhone alerts: https://ntfy.sh/${state.alerts}`);
+        if (state.server) tell('server', `Server: ${state.server}`);
+        else if (state.missing) tell('server', `Mustur is missing permissions in ${state.missing}. Add it again.`);
+        else tell('server', state.servers?.length ? '' : 'Waiting');
+        if (state.chat) tell('chat', `Guild chat: #${state.chat}`);
+        else tell('chat', state.server && !state.chats ? "Your guild chat isn't linked to this server yet." : '');
+        $('added').hidden = !state.chat;
+        tell('raids', state.helper ? `Raid-Helper: #${state.helper}` : '');
+        $('alerts').href = `https://ntfy.sh/${state.alerts}`;
+        tell('alerts', `ntfy.sh/${state.alerts}`);
       }
 
+      $('linked').onclick = () => show(2);
+      $('guild').oninput = fill;
+      $('make').onclick = () => {
+        started = true;
+        look();
+      };
       $('enter').onsubmit = async (event) => {
         event.preventDefault();
         token = $('token').value.trim();
         if (!(await ask())) return;
         keep.set(token);
-        show(state.chat && state.helper ? 'done' : 'server');
+        show(state.chat && state.helper ? 6 : 4);
       };
-      $('on').onclick = () => show(state.helper ? 'done' : 'helper');
+      $('added').onclick = () => show(state.helper ? 6 : 5);
       $('connect').onsubmit = async (event) => {
         event.preventDefault();
+        $('connect').append($('error'));
         if (!(await ask({ helper: $('key').value }))) return;
         $('key').value = '';
-        show('done');
+        show(6);
       };
-      $('skip').onclick = () => show('done');
-      $('again').onclick = () => show('helper');
-      $('copy').onclick = async () => {
-        await navigator.clipboard.writeText($('note').textContent);
-        tell('copy', 'Copied');
-      };
+      $('skip').onclick = () => show(6);
       $('servers').onchange = (event) => {
         picked = { server: event.target.value };
         event.target.blur();
@@ -145,20 +200,26 @@
         event.target.blur();
         ask();
       };
-      let tries = 0;
-      setInterval(() => {
-        if (page !== 'server' || state.chat || document.hidden || tries > 150) return;
-        tries++;
-        ask();
-      }, 6000);
 
-      fetch('/api');
-      token = keep.get();
-      if (token && (await ask())) show(state.chat ? 'done' : 'server');
-      else show('bot');
-      $('error').textContent = '';
-      const newest = await fetch(`${HOME}/version.json`).then((r) => r.json()).catch(() => ({}));
-      if (newest.version > state.mustur) $('update').hidden = $('how').hidden = false;
+      if (location.origin === HOME) {
+        fill();
+        show(1);
+        setInterval(look, 5000);
+      } else {
+        $('guild').value = location.hostname.replace(/^mustur-|\.vercel\.app$/g, '');
+        $('guild').disabled = true;
+        fetch('/api');
+        token = keep.get();
+        if (token && (await ask())) show(state.chat ? 6 : 4);
+        else show(3);
+        tell('error', '');
+        setInterval(() => {
+          if (step !== 4 || state.chat || document.hidden || tries++ > 150) return;
+          ask();
+        }, 6000);
+        const newest = await fetch(`${HOME}/version.json`).then((r) => r.json()).catch(() => ({}));
+        $('update').hidden = !(newest.version > state.mustur);
+      }
     </script>
   </body>
 </html>
