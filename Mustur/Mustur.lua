@@ -1037,9 +1037,8 @@ end
 local guide
 local function showGuide()
   guide = guide or steps("MusturGuide", "Set up Mustur for your guild", {
-    "Open the link below and press Set up your guild",
-    "Follow the steps there. It takes about 10 minutes, once",
-    "Then ask your members to download Mustur from the same link",
+    "Open the link below",
+    "Click Add Guild",
   }, "https://mustur.vercel.app")
   guide:Show()
 end
@@ -1656,7 +1655,7 @@ function openRaids(id)
     showGuide()
   end
 end
-function Mustur_Toggle()
+local function toggle()
   if panel and panel:IsVisible() then
     HideUIPanel(CommunitiesFrame)
   else
@@ -1910,42 +1909,10 @@ on("raid", function(_, mine)
   if not mine then later(4, askNext) end
 end)
 
-local function buildMinimapButton()
-  local b = CreateFrame("Button", nil, Minimap)
-  b:SetSize(28, 28)
-  b:SetFrameLevel(8)
-  b:RegisterForDrag("LeftButton")
-  local picture = b:CreateTexture(nil, "ARTWORK")
-  picture:SetSize(18, 18)
-  picture:SetPoint("CENTER")
-  picture:SetTexture("Interface\\Icons\\INV_Misc_GroupLooking")
-  local ring = b:CreateTexture(nil, "OVERLAY")
-  ring:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
-  ring:SetSize(48, 48)
-  ring:SetPoint("TOPLEFT")
-  local function place()
-    local angle, radius = MusturDB.angle or 3.75, Minimap:GetWidth() / 2 + 6
-    b:ClearAllPoints()
-    b:SetPoint("CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
-  end
-  local function follow()
-    local x, y = Minimap:GetCenter()
-    local cursorX, cursorY = GetCursorPosition()
-    local scale = Minimap:GetEffectiveScale()
-    MusturDB.angle = math.atan2(cursorY / scale - y, cursorX / scale - x)
-    place()
-  end
-  b:SetScript("OnDragStart", function() b:SetScript("OnUpdate", follow) end)
-  b:SetScript("OnDragStop", function() b:SetScript("OnUpdate", nil) end)
-  b:SetScript("OnClick", Mustur_Toggle)
-  tooltip(b, "Raids")
-  place()
-end
-
 SLASH_MUSTUR1 = "/mustur"
 SlashCmdList.MUSTUR = function(text)
   if text == "setup" then return showGuide() end
-  Mustur_Toggle()
+  toggle()
 end
 
 on("ADDON_LOADED", function(name)
@@ -1969,7 +1936,6 @@ on("PLAYER_LOGIN", function()
   MusturDB.mine[myName()] = true
   C_ChatInfo.RegisterAddonMessagePrefix(PREFIX)
   C_GuildInfo.GuildRoster()
-  buildMinimapButton()
   if CommunitiesFrame then buildTab() end
   if CalendarFrame then buildCalendar() end
   later(12, function()

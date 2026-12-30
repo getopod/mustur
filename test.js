@@ -53,7 +53,7 @@ local function thing()
   end })
 end
 function CreateFrame() return thing() end
-UIParent, Minimap, GameTooltip, CommunitiesFrame, CalendarFrame, UISpecialFrames, SlashCmdList = thing(), thing(), thing(), thing(), thing(), {}, {}
+UIParent, GameTooltip, CommunitiesFrame, CalendarFrame, UISpecialFrames, SlashCmdList = thing(), thing(), thing(), thing(), {}, {}
 CommunitiesFrame.ChatTab, CommunitiesFrame.displayMode = thing(), "chat"
 guildWindow = {}
 CommunitiesFrame.Chat = { AddMessage = function(_, text, epoch, member) table.insert(guildWindow, { text, epoch, member }) end, MessageFrame = { RemoveMessagesByPredicate = function(_, drop)

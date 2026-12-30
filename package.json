@@ -1,7 +1,7 @@
 {
   "name": "mustur",
   "version": "1.0.0",
-  "description": "Raid signups inside the World of Warcraft: Forever guild window, connected to Discord and Raid-Helper",
+  "description": "Raid signups for World of Warcraft: Forever",
   "license": "MIT",
   "type": "module",
   "exports": "./bot.js",

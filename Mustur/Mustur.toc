@@ -2,9 +2,8 @@
 ## Title: Mustur
 ## Notes: Raid signups in the guild window
 ## Author: Geto Pod
-## Version: 6.0.0
+## Version: 6.0.1
 ## IconTexture: Interface\Icons\INV_Misc_GroupLooking
 ## SavedVariables: MusturDB
-## AddonCompartmentFunc: Mustur_Toggle
 
 Mustur.lua

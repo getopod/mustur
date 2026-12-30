@@ -1,6 +1,6 @@
 {
   "installCommand": "",
-  "buildCommand": "mkdir public && cp site.html public/index.html && cp style.css logo.png version.json public && python3 -m zipfile -c public/Mustur.zip Mustur/",
+  "buildCommand": "mkdir public && cp site.html public/index.html && cp style.css logo.png public && node -p \"JSON.stringify({ version: Number(require('fs').readFileSync('bot.js', 'utf8').match(/VERSION = (\\d+)/)[1]) })\" > public/version.json && python3 -m zipfile -c public/Mustur.zip Mustur/",
   "outputDirectory": "public",
   "headers": [{ "source": "/version.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }]
 }

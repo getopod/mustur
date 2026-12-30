@@ -10,62 +10,57 @@
   </head>
   <body>
     <main id="bot" hidden>
-      <p class="quiet">Step 3 of 5</p>
+      <p>Step 3 of 5</p>
       <h2>Make your bot</h2>
       <ol>
-        <li>Open <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord's developer page</a> and sign in.</li>
-        <li>Press <b>New Application</b>, name it Mustur, and create it.</li>
-        <li>Open <b>Bot</b> on the left, press <b>Reset Token</b>, then <b>Copy</b>.</li>
+        <li>Open <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord's developer page</a> &amp; sign in.</li>
+        <li>Click <b>New Application</b>, name it Mustur, &amp; click <b>Create</b>.</li>
+        <li>Click <b>Bot</b> on the left, click <b>Reset Token</b>, then click <b>Copy</b>.</li>
       </ol>
-      <div class="picture" aria-hidden="true">
-        <div><span>General</span><span>Installation</span><span>OAuth2</span><mark>Bot</mark></div>
-        <div><span>Token</span><mark>Reset Token</mark><span>Copy it here before you leave the page.</span></div>
-      </div>
       <form id="enter">
         <label>Paste the token<input id="token" type="password" autocomplete="off" required /></label>
-        <p class="quiet">It's saved only in your guild's copy. Don't share it with anyone.</p>
-        <button class="main">Next</button>
+        <button class="button">Next</button>
       </form>
     </main>
 
     <main id="server" hidden>
-      <p class="quiet">Step 4 of 5</p>
-      <h2>Add it to your server</h2>
-      <p>Press the button, pick your guild's server, and press <b>Authorize</b>. Then come back here.</p>
-      <div class="row"><a class="main" id="invite" target="_blank" rel="noopener">Add Mustur to Discord</a></div>
-      <label id="servers" hidden>Which server is your guild's?<select></select></label>
-      <p class="say" id="place" role="status"></p>
-      <label id="chats" hidden>Which channel is your guild chat linked to?<select></select></label>
-      <p class="say" id="linked" role="status"></p>
-      <div class="row"><button class="main" id="on" hidden>Next</button></div>
+      <p>Step 4 of 5</p>
+      <h2>Add your bot</h2>
+      <ol>
+        <li>Click the Discord button below, pick your server, &amp; click <b>Authorize</b>.</li>
+        <li>Come back to this page.</li>
+      </ol>
+      <div class="row"><a class="button" id="invite" target="_blank" rel="noopener">Discord</a><button class="button" id="on" hidden>Next</button></div>
+      <label id="servers" hidden>Server<select></select></label>
+      <p id="place" role="status"></p>
+      <label id="chats" hidden>Guild chat channel<select></select></label>
+      <p id="linked" role="status"></p>
     </main>
 
     <main id="helper" hidden>
-      <p class="quiet">Step 5 of 5</p>
+      <p>Step 5 of 5</p>
       <h2>Connect Raid-Helper</h2>
-      <p>Raids and signups from the game show up in Raid-Helper. Mustur makes a private #mustur channel for them, which you can open to your officers.</p>
       <ol>
-        <li>In your Discord server, type <b>/apikey</b> and pick Raid-Helper's command.</li>
-        <li>Choose <b>show</b>, and copy the key.</li>
+        <li>In your Discord server, type <b>/apikey</b> &amp; pick Raid-Helper's command.</li>
+        <li>Choose <b>show</b>, &amp; copy the key.</li>
       </ol>
       <form id="connect">
         <label>Paste the key<input id="key" type="password" autocomplete="off" required /></label>
-        <div class="row"><button class="main">Connect</button><button class="plain" type="button" id="skip">Skip this</button></div>
+        <div class="row"><button class="button">Next</button><button class="button" type="button" id="skip">Skip</button></div>
       </form>
     </main>
 
     <main id="done" hidden>
       <h2>Your guild is ready</h2>
-      <p class="say good" id="chat"></p>
-      <p class="say" id="raids"></p>
-      <p>Send this to your members:</p>
-      <p class="say" id="note"></p>
-      <div class="row"><button class="main" id="copy">Copy message</button><button class="plain" id="again">Change Raid-Helper</button><a class="plain" id="update" href="https://vercel.com/d?to=%2F%5Bteam%5D%2F%5Bproject%5D%2Fdeployments" target="_blank" rel="noopener" hidden>Update</a></div>
-      <p class="quiet" id="how" hidden>A new version is out. Press Update, pick this project, open the menu next to the top deployment and press <b>Redeploy</b>.</p>
-      <p class="quiet">Phone alerts are public to anyone who has the link, so share it only with your guild.</p>
+      <p id="chat"></p>
+      <p id="raids"></p>
+      <p>Send this to your guild:</p>
+      <p class="note" id="note"></p>
+      <div class="row"><button class="button" id="copy">Copy</button><button class="button" id="again">Raid-Helper</button><a class="button" id="update" href="https://vercel.com/d?to=%2F%5Bteam%5D%2F%5Bproject%5D%2Fdeployments" target="_blank" rel="noopener" hidden>Update</a></div>
+      <p id="how" hidden>To update, click Update, pick this project, open the menu next to the top deployment, &amp; click <b>Redeploy</b>.</p>
     </main>
 
-    <p class="say bad" id="error" role="alert"></p>
+    <p id="error" role="alert"></p>
 
     <script type="module">
       const $ = (id) => document.getElementById(id);
@@ -81,10 +76,7 @@
         get: () => { try { return localStorage.getItem('mustur') || ''; } catch { return ''; } },
         set: (value) => { try { localStorage.setItem('mustur', value); } catch {} },
       };
-      const tell = (id, text, kind = '') => {
-        $(id).textContent = text;
-        $(id).className = `say ${kind}`;
-      };
+      const tell = (id, text) => ($(id).textContent = text);
       function show(next) {
         page = next;
         for (const id of PAGES) $(id).hidden = id !== page;
@@ -112,16 +104,15 @@
         $('invite').href = state.invite;
         if (!$('servers').contains(document.activeElement)) choose('servers', state.servers);
         if (!$('chats').contains(document.activeElement)) choose('chats', state.chats);
-        if (state.server) tell('place', `Added to ${state.server}`, 'good');
-        else if (state.missing) tell('place', `Mustur is in ${state.missing}, but it's missing some permissions. Press the button and add it again.`, 'bad');
-        else tell('place', state.servers?.length ? '' : 'Waiting for you to add it');
-        if (state.chat) tell('linked', `Guild chat found in #${state.chat}`, 'good');
-        else tell('linked', state.server && !state.chats ? "Your guild chat isn't linked to this server yet. In WoW, press J, then Roster, Guild Settings, Discord Settings." : '');
+        if (state.server) tell('place', `Server: ${state.server}`);
+        else if (state.missing) tell('place', `Mustur is missing permissions in ${state.missing}. Add it again.`);
+        else tell('place', state.servers?.length ? '' : 'Waiting');
+        if (state.chat) tell('linked', `Guild chat: #${state.chat}`);
+        else tell('linked', state.server && !state.chats ? "Your guild chat isn't linked to this server yet." : '');
         $('on').hidden = !state.chat;
-        tell('chat', `Guild chat: #${state.chat}`, 'good');
-        tell('raids', state.helper ? `Raid-Helper: #${state.helper}` : 'Raid-Helper: not connected', state.helper ? 'good' : '');
-        $('again').textContent = state.helper ? 'Change Raid-Helper' : 'Connect Raid-Helper';
-        $('note').textContent = `Raid signups are now in the game, in the Raids tab of the guild window.\n\n1. Download Mustur from ${HOME}\n2. Extract it and move the Mustur folder in with your other addons.\n3. In WoW, go to Options, Social, and enable Discord.\n4. The first time you sign up, Mustur gives you a code to send in #${state.chat}.\n\nPhone alerts: https://ntfy.sh/${state.alerts}`;
+        tell('chat', `Guild chat: #${state.chat}`);
+        tell('raids', state.helper ? `Raid-Helper: #${state.helper}` : 'Raid-Helper: not connected');
+        tell('note', `1. Download Mustur from ${HOME}\n2. Extract the zip.\n3. Move the Mustur folder to your addon folder.\n4. In game go to Options > Social to enable Discord.\n5. Press J, then click the new Raids tab.\n6. Send that code in #${state.chat} to finish setup.\n\nPhone alerts: https://ntfy.sh/${state.alerts}`);
       }
 
       $('enter').onsubmit = async (event) => {
@@ -142,7 +133,7 @@
       $('again').onclick = () => show('helper');
       $('copy').onclick = async () => {
         await navigator.clipboard.writeText($('note').textContent);
-        $('copy').textContent = 'Copied';
+        tell('copy', 'Copied');
       };
       $('servers').onchange = (event) => {
         picked = { server: event.target.value };
