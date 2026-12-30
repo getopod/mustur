@@ -418,7 +418,8 @@ test('the bot passes raids and signups to Raid-Helper and phones, once each', as
   };
   const setup = async (form) => (await POST(new Request('http://x/api', { method: 'POST', body: JSON.stringify(form) }))).json();
   const go = () => tick(job);
-  assert.equal((await (await GET()).json()).ready, false);
+  const first = await (await GET()).json();
+  assert.deepEqual(first, { mustur: JSON.parse(readFileSync(new URL('./version.json', import.meta.url))).version, ready: false });
   assert.match((await setup({ token: 'bad' })).error, /token/);
   assert.match((await setup({ token: 'good' })).invite, /client_id=5&scope=bot&permissions=\d+$/);
   assert.equal(world.apps.good.flags, 1 << 19);
