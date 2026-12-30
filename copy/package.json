@@ -1,0 +1,10 @@
+{
+  "name": "mustur-guild",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "dependencies": {
+    "@vercel/queue": "^0.12.1",
+    "mustur": "https://github.com/getopod/mustur/archive/refs/heads/main.tar.gz"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "installCommand": "rm -rf node_modules && npm install --no-package-lock --prefer-online",
+  "buildCommand": "mkdir -p public && cp node_modules/mustur/setup.html public/index.html && cp node_modules/mustur/style.css public",
+  "outputDirectory": "public",
+  "crons": [{ "path": "/api", "schedule": "0 18 * * *" }],
+  "functions": {
+    "api/check.js": { "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "check", "maxConcurrency": 1 }] }
+  }
+}

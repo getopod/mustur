@@ -1,0 +1,15 @@
+{
+  "name": "mustur",
+  "version": "1.0.0",
+  "description": "Raid signups inside the World of Warcraft: Forever guild window, connected to Discord and Raid-Helper",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./bot.js",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node test.js" },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "@vercel/queue": "^0.12.1"
+  },
+  "devDependencies": { "wasmoon-lua5.1": "^1.18.13" }
+}

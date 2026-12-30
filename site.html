@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mustur</title>
+    <meta name="description" content="Raid signups inside the World of Warcraft: Forever guild window, connected to Discord and Raid-Helper." />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/logo.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main id="home" class="home">
+      <h1>Mustur</h1>
+      <p>Raid signups inside your guild window.<br />Connected to Discord and Raid-Helper.</p>
+      <div class="row">
+        <a class="main" href="/Mustur.zip" download>Download Mustur</a>
+        <a class="plain" href="#chat">Set up your guild</a>
+      </div>
+      <ol>
+        <li>Extract the zip and move the Mustur folder in with your other addons.</li>
+        <li>In WoW, go to <b>Options</b> <b>Social</b> and enable Discord.</li>
+        <li>Open the <b>Raids</b> tab in the guild window and sign up. The first time, it gives you a code to send in your guild's Discord.</li>
+      </ol>
+      <p class="quiet">Guild masters set up their guild once. Everyone else only needs the download. <a href="https://github.com/getopod/mustur">Source code</a></p>
+    </main>
+
+    <main id="chat" hidden>
+      <p class="quiet">Step 1 of 5</p>
+      <h2>Link your guild chat</h2>
+      <p>This is WoW's own Discord link. If your guild chat already shows up in Discord, you're done here.</p>
+      <ol>
+        <li>In WoW, go to <b>Options</b> <b>Social</b> and enable Discord.</li>
+        <li>Press <b>J</b>, then open <b>Roster</b> and <b>Guild Settings</b>.</li>
+        <li>Choose <b>Discord Settings</b>, pick your server and a channel, and press <b>Link</b>.</li>
+        <li>Leave the separate Discord chat option off.</li>
+      </ol>
+      <p class="quiet">You need to be the guild leader or an officer, and be allowed to manage channels in Discord.</p>
+      <div class="row"><a class="main" href="#copy">Next</a><a class="plain" href="#">Back</a></div>
+    </main>
+
+    <main id="copy" hidden>
+      <p class="quiet">Step 2 of 5</p>
+      <h2>Make your guild's copy</h2>
+      <p>Your guild gets its own private Mustur, so nobody else can see your chat or your keys. It's free.</p>
+      <label>Guild name<input id="guild" autocomplete="off" maxlength="40" /></label>
+      <ol>
+        <li>Press the button below and sign in with GitHub. If you don't have an account, make one there.</li>
+        <li>Leave everything as it is, and press <b>Create</b> or <b>Deploy</b> until it says it's done.</li>
+        <li>Come back to this page.</li>
+      </ol>
+      <div class="row"><a class="main" id="make" target="_blank" rel="noopener">Make my copy</a><a class="plain" href="#chat">Back</a></div>
+      <p class="say" id="wait" role="status"></p>
+      <label id="other" hidden>If Vercel gave you a different address, paste it here<input id="address" autocomplete="off" placeholder="mustur-your-guild.vercel.app" /></label>
+      <div class="row" id="next" hidden><a class="main" id="open">Next</a></div>
+    </main>
+
+    <script type="module">
+      const $ = (id) => document.getElementById(id);
+      const REPO = 'https://github.com/getopod/mustur/tree/main/copy';
+      let started = false;
+
+      const slug = () => $('guild').value.normalize('NFKD').toLowerCase().replace(/['’\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const address = () => ($('address').value.trim().replace(/^https?:\/\//, '').split('/')[0] || `mustur-${slug()}.vercel.app`).toLowerCase();
+      const say = (text, kind = '') => {
+        $('wait').textContent = text;
+        $('wait').className = `say ${kind}`;
+      };
+
+      function fill() {
+        const name = `mustur-${slug()}`;
+        const query = new URLSearchParams({ 'repository-url': REPO, 'project-name': name, 'repository-name': name, stores: JSON.stringify([{ type: 'blob', access: 'private' }]) });
+        if (slug()) $('make').href = `https://vercel.com/new/clone?${query}`;
+        else $('make').removeAttribute('href');
+        $('make').ariaDisabled = String(!slug());
+      }
+      async function look() {
+        if (!started || document.hidden || $('copy').hidden || !/^[a-z0-9.-]+\.[a-z]+$/.test(address())) return;
+        const site = `https://${address()}`;
+        const found = await fetch(`${site}/api`).then((r) => r.json()).catch(() => ({}));
+        $('next').hidden = !found.mustur;
+        $('open').href = site;
+        if (found.mustur) say(`Your copy is ready at ${address()}`, 'good');
+        else say(`Waiting for ${address()}`);
+      }
+      $('guild').oninput = fill;
+      $('make').onclick = () => {
+        started = true;
+        $('other').hidden = false;
+        look();
+      };
+      $('address').oninput = look;
+      setInterval(look, 5000);
+
+      const show = () => {
+        const page = ['chat', 'copy'].find((id) => location.hash === `#${id}`) || 'home';
+        for (const id of ['home', 'chat', 'copy']) $(id).hidden = id !== page;
+        scrollTo(0, 0);
+      };
+      onhashchange = show;
+      fill();
+      show();
+    </script>
+  </body>
+</html>
